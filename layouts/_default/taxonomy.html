@@ -15,7 +15,7 @@
   <a class="site-term-link no-underline flex items-center justify-between rounded-lg border border-black/10 py-4 transition hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/5" href="{{- .Permalink -}}">
   {{- end -}}
     <span class="text-lg font-medium">{{- .Title -}}</span>
-    <span class="text-sm opacity-60">{{- .Date.Format "2006-01-02" -}}</span>
+    <time class="site-term-date" datetime="{{ .Date.Format "2006-01-02" }}">{{- .Date.Format "2006-01-02" -}}</time>
   {{- if $hidden -}}</div>{{- else -}}</a>{{- end -}}
   {{- end -}}
 </div>
