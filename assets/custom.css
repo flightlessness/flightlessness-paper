@@ -91,6 +91,7 @@ a.site-index-link:not(#\#):not(#\#):not(#\#):not(#\#) { display: flex; align-ite
 }
 
 /* Category names share the index grid and its icon starting positions. */
+.site-category-name:not(#\#):not(#\#) { font-size: 1.25rem; line-height: 1.4; }
 .site-category-grid:not(#\#):not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .site-category-grid > a.site-term-link:not(#\#):not(#\#):not(#\#):not(#\#) { padding-inline-start: 0; }
 

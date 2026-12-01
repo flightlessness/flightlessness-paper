@@ -25,7 +25,7 @@
     class="site-term-link no-underline flex items-center justify-between rounded-lg border border-black/10 px-5 py-4 transition hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/5"
     href="{{- .Page.Permalink -}}"
   >
-    <span class="text-lg font-medium">{{- .Page.Title -}}</span>
+    <span class="{{ if eq $.Data.Singular "category" }}site-category-name{{ else }}text-lg{{ end }} font-medium">{{- .Page.Title -}}</span>
     {{ if eq $.Data.Singular "category" }}<span class="site-category-count text-sm opacity-60"><span>{{ .Count }}</span></span>{{ else }}<span class="text-sm opacity-60">{{- .Count -}} 篇</span>{{ end }}
   </a>
   {{- end -}}

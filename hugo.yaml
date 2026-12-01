@@ -10,6 +10,14 @@ taxonomies:
   tag: tags
   series: series
 
+permalinks:
+  taxonomy:
+    series: /categories/series/
+    tags: /categories/tags/
+  term:
+    series: /categories/series/:slug/
+    tags: /categories/tags/:slug/
+
 params:
   color: linen
   name: "flightlessness"

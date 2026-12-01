@@ -1,0 +1,5 @@
+---
+title: "Series"
+aliases:
+  - /series/
+---

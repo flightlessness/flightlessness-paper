@@ -86,6 +86,11 @@
     {{ if eq .Kind "404" }}
       <span aria-hidden="true">/</span><span aria-current="page">404</span>
     {{ else }}
+      {{ if and (or (eq .Kind "taxonomy") (eq .Kind "term")) (or (eq .Data.Singular "tag") (eq .Data.Singular "series")) }}
+        {{ with site.GetPage "/categories" }}
+          <span aria-hidden="true">/</span><a href="{{ .Permalink }}">categories</a>
+        {{ end }}
+      {{ end }}
       {{ if eq .Kind "term" }}
         {{ with site.GetPage (printf "/%s" .Data.Plural) }}
           <span aria-hidden="true">/</span><a href="{{ .Permalink }}">{{ .Data.Plural }}</a>
