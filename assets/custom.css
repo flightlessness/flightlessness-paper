@@ -55,7 +55,7 @@
 .dark .reading-copy > .site-nav-label:not(#\#):not(#\#) { background: #eee; color: #222; }
 .reading-copy:hover > .site-nav-label:not(#\#):not(#\#), .reading-copy:focus-visible > .site-nav-label:not(#\#):not(#\#) { opacity: 1; visibility: visible; transition-delay: 150ms; }
 
-.reading-copy:not(#\#):not(#\#) { display: inline-flex; vertical-align: baseline; align-items: center; justify-content: center; margin-inline-start: .5rem; padding: .25rem; position: relative; top: -2px; cursor: pointer; color: inherit; background: transparent; border: 0; }
+.reading-copy:not(#\#):not(#\#) { display: inline-flex; vertical-align: baseline; align-items: center; justify-content: center; margin-inline-start: .5rem; padding: .25rem; position: relative; top: 2px; cursor: pointer; color: inherit; background: transparent; border: 0; }
 .reading-copy-status { margin-inline-start: .25rem; }
 .reading-progress:not(#\#):not(#\#) { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70; pointer-events: none; }
 .reading-progress > div { height: 100%; background: #999; transform: scaleX(0); transform-origin: left; }
