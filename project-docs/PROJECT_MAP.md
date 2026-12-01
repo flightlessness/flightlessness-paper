@@ -12,6 +12,7 @@
 
 | 状态 | 内容 |
 | --- | --- |
+| 词条文章日期统一 · 待验证 | 作者反馈 iPhone 端诗分类公开与隐藏文章日期粗细、颜色不同。锁定 Paper CSS 的正文链接默认字重为 500，隐藏行非链接。`taxonomy.html` 统一使用 `time.site-term-date` 和 ISO 日期，`custom.css` 显式统一 14px、400 字重、主题链接基准色及 60% 不透明度、等宽数字、靠右、不换行、不收缩，并覆盖 Apple 自动识别链接的继承样式。适用于分类、Tags、Series 详情列表，不改变文章标题或隐藏规则。提交 [4cb58ff](https://github.com/flightlessness/flightlessness-paper/commit/4cb58ffa5c9210599718d17a64b9e3f19a0cbd04)、[46a4fdc](https://github.com/flightlessness/flightlessness-paper/commit/46a4fdc7e5c409471ba9e46856f096c777ab856d)，实际手机显示与部署待核验。 |
 | Categories 响应式布局 · 待验证 | `assets/custom.css` 将 Categories 总览的 Series/Tags 入口和普通分类在小于 1024px 时统一为单列；桌面保留双列，下方分类数字使用固定宽度网格列及左对齐，保留字号与颜色。其他词条总览及详情列表仍以 640px 为单双列断点。提交 [8b63b66](https://github.com/flightlessness/flightlessness-paper/commit/8b63b6686c033ff090b342d4401256aecd8b7eb5)，待部署及浏览器复验。 |
 | 主题切换提示与移动端布局 · 待验证 | `layouts/partials/header.html`、`assets/custom.css` 为深浅色切换图标增加与导航一致的桌面悬停及键盘焦点提示，随模式显示 Dark mode / Light mode，保留原切换行为。针对作者反馈手机端月亮图标不可见，固定外层及按钮为 24px 且不收缩，移动端保留左侧间距；小于 1024px 时面包屑独立位于 Back 下方，桌面布局不变。CSS 提交 [bafb96b](https://github.com/flightlessness/flightlessness-paper/commit/bafb96bec02ea1294569e45a4e923cd2035d9df5)，真实设备与部署待复验。 |
 | 来源格式与复制按钮 · 待视觉复验 | 作者确认所有来源链接统一为 Markdown 分隔线加独立链接，`content/posts/green.md` 已移除临时示例，`AGENTS.md` 已记录约定。作者实测五种 Alerts 标记均为普通引用块，不新增提示块样式。`layouts/_default/single.html` 恢复斜向链条 SVG 并从 16px 放大为 20px，后按作者要求缩小至 18px；`assets/custom.css` 将图标不透明度从 60% 提高为 85%，保留日期透明度、基线布局及导航同款 `copy link` 提示，位置微调为 top: 1px。实际字形底部对齐及部署待核验。 |
