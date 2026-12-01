@@ -12,7 +12,7 @@
 
 | 状态 | 内容 |
 | --- | --- |
-| 主题切换提示 · 待验证 | `layouts/partials/header.html`、`assets/custom.css` 为深浅色切换图标增加与导航一致的桌面悬停及键盘焦点提示，随模式显示 Dark mode / Light mode，保留原切换行为。 |
+| 主题切换提示与移动端布局 · 待验证 | `layouts/partials/header.html`、`assets/custom.css` 为深浅色切换图标增加与导航一致的桌面悬停及键盘焦点提示，随模式显示 Dark mode / Light mode，保留原切换行为。针对作者反馈手机端月亮图标不可见，固定外层及按钮为 24px 且不收缩，移动端保留左侧间距；小于 1024px 时面包屑独立位于 Back 下方，桌面布局不变。CSS 提交 [bafb96b](https://github.com/flightlessness/flightlessness-paper/commit/bafb96bec02ea1294569e45a4e923cd2035d9df5)，真实设备与部署待复验。 |
 | 来源格式与复制按钮 · 待视觉复验 | 作者确认所有来源链接统一为 Markdown 分隔线加独立链接，`content/posts/green.md` 已移除临时示例，`AGENTS.md` 已记录约定。作者实测五种 Alerts 标记均为普通引用块，不新增提示块样式。`layouts/_default/single.html` 恢复斜向链条 SVG 并从 16px 放大为 20px，后按作者要求缩小至 18px；`assets/custom.css` 将图标不透明度从 60% 提高为 85%，保留日期透明度、基线布局及导航同款 `copy link` 提示，位置微调为 top: 1px。实际字形底部对齐及部署待核验。 |
 | 分类导航与样式 | Categories 总览的分类名称为 22px，对应数量为 20px；分类词条页的公开文章行复用无下划线样式，隐藏文章行使用相同文字颜色，日期保留 60% 不透明度。`hugo.yaml` 将 Series、Tags 总览及词条的 URL 移到 `/categories/` 下，`header.html` 同步面包屑，`single.html` 使用词条 URL 输出标签。`content/series/` 与 `content/tags/` 为旧页面提供别名跳转。部署与浏览器验证见本次变更对应的 Actions 记录。 |
 | 词条列表对齐 · 待验证 | `taxonomy.html` 移除具体分类、标签、系列页文章行及分类内系列卡片的 20px 横向内边距，使首列标题与页面标题左侧对齐，保留纵向内边距、双列断点及隐藏规则。 |
