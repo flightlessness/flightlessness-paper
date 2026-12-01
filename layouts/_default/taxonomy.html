@@ -24,12 +24,17 @@
 {{- end -}}
 {{ if eq .Data.Singular "category" }}
   {{ $series := slice }}
+  {{ $seenSeries := dict }}
   {{ range .Pages }}
     {{ range .GetTerms "series" }}
-      {{ $series = $series | append . }}
+      {{ $url := .RelPermalink }}
+      {{ if not (isset $seenSeries $url) }}
+        {{ $seenSeries = merge $seenSeries (dict $url true) }}
+        {{ $series = $series | append . }}
+      {{ end }}
     {{ end }}
   {{ end }}
-  {{ with ($series | uniq) }}
+  {{ with $series }}
     <h2 class="mt-12">Series</h2>
     <div class="grid gap-4 sm:grid-cols-2">
       {{ range . }}
