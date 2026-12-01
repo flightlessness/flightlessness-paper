@@ -60,6 +60,9 @@
 /* Override Paper Typography link decoration on taxonomy overview cards. */
 a.site-term-link:not(#\#):not(#\#):not(#\#):not(#\#) { text-decoration: none; }
 
+/* Match hidden post rows to Paper's link color while keeping them unlinked. */
+.site-term-hidden-post:not(#\#):not(#\#) { color: var(--tw-prose-links); }
+
 /* Categories: prominent content indexes above the ordinary categories. */
 .site-index-grid:not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-bottom: 1.4625rem; margin-bottom: 2.925rem; border-bottom: 2px solid #96938c; }
 .dark .site-index-grid:not(#\#):not(#\#) { border-color: #858585; }
@@ -91,7 +94,7 @@ a.site-index-link:not(#\#):not(#\#):not(#\#):not(#\#) { display: flex; align-ite
 }
 
 /* Category names share the index grid and its icon starting positions. */
-.site-category-name:not(#\#):not(#\#) { font-size: 1.25rem; line-height: 1.4; }
+.site-category-name:not(#\#):not(#\#) { font-size: 1.375rem; line-height: 1.4; }
 .site-category-grid:not(#\#):not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .site-category-grid > a.site-term-link:not(#\#):not(#\#):not(#\#):not(#\#) { padding-inline-start: 0; }
 
