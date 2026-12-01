@@ -9,19 +9,20 @@
     <h1 class="my-0! pb-2.5">{{- .Title -}}</h1>
 
     {{- if ne .Type "page" -}}
-    <div class="text-xs antialiased opacity-60">
+    <div class="text-xs antialiased {{ if $readingTools }}reading-date-row{{ else }}opacity-60{{ end }}">
       {{- if .Date -}}
       <time style="font-size: 1rem; line-height: 1.5rem">{{- .Date | time.Format ":date_medium" -}}</time>
       {{- end -}}<!---->
       {{- $single_author := or .Params.author site.Params.author -}}
       <!---->
       {{- if $single_author -}}
-      <span class="mx-1">&middot;</span>
-      <span>{{- $single_author -}}</span>
+      <span class="mx-1 reading-author">&middot;</span>
+      <span class="reading-author">{{- $single_author -}}</span>
       {{- end -}}
       {{ if $readingTools }}
-      <button type="button" class="reading-copy" data-url="{{ .Permalink }}" aria-label="Copy article link" title="Copy article link" hidden>
+      <button type="button" class="reading-copy" data-url="{{ .Permalink }}" aria-label="copy link" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+        <span class="site-nav-label" aria-hidden="true">copy link</span>
       </button>
       <span class="reading-copy-status" role="status"></span>
       {{ end }}
