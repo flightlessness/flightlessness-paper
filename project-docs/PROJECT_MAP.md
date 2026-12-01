@@ -12,7 +12,7 @@
 
 | 状态 | 内容 |
 | --- | --- |
-| 来源格式与复制按钮 · 待视觉复验 | 作者确认所有来源链接统一为 Markdown 分隔线加独立链接，`content/posts/green.md` 已移除临时示例，`AGENTS.md` 已记录约定。作者实测五种 Alerts 标记均为普通引用块，不新增提示块样式。`layouts/_default/single.html` 改为横向链条 SVG；`assets/custom.css` 将复制按钮相对原位置下移 4px（top 从 -2px 改为 2px），保留导航同款 `copy link` 提示和复制功能。实际底部对齐及部署待核验。 |
+| 来源格式与复制按钮 · 待视觉复验 | 作者确认所有来源链接统一为 Markdown 分隔线加独立链接，`content/posts/green.md` 已移除临时示例，`AGENTS.md` 已记录约定。作者实测五种 Alerts 标记均为普通引用块，不新增提示块样式。`layouts/_default/single.html` 恢复斜向链条 SVG 并从 16px 放大为 20px；`assets/custom.css` 将图标不透明度从 60% 提高为 85%，保留日期透明度、基线布局及导航同款 `copy link` 提示，位置微调为 top: 1px。实际字形底部对齐及部署待核验。 |
 | 分类导航与样式 | Categories 总览的分类名称为 22px，对应数量为 20px；分类词条页的公开文章行复用无下划线样式，隐藏文章行使用相同文字颜色，日期保留 60% 不透明度。`hugo.yaml` 将 Series、Tags 总览及词条的 URL 移到 `/categories/` 下，`header.html` 同步面包屑，`single.html` 使用词条 URL 输出标签。`content/series/` 与 `content/tags/` 为旧页面提供别名跳转。部署与浏览器验证见本次变更对应的 Actions 记录。 |
 | 词条列表对齐 · 待验证 | `taxonomy.html` 移除具体分类、标签、系列页文章行及分类内系列卡片的 20px 横向内边距，使首列标题与页面标题左侧对齐，保留纵向内边距、双列断点及隐藏规则。 |
 | Series · 待验证 | `hugo.yaml` 增加 series taxonomy；`terms.html` 在 Categories 总览将 Series、Tags 置顶并使用 24px 文字入口（名称 400 常规字重、浅色纯黑/深色纯白，窄屏20px），Tags 与 Series 外轮廓线宽均为1.8与灰色分隔线；Series 图标为三张纵向叠纸与三条递减细线，Tags 按作者参考图调整为双标签、前景闭合后景留白、沿斜向短轴加宽（保留圆点正圆），两个入口 SVG 36px（极窄屏30px）、图文间距12px，数量与名称同字号，上方数量与下方分类数字共用固定宽度列、左端对齐，下方分类数字18px，取消 Categories 分类数量单位「篇」，分隔线2px（浅色#96938c、深色#858585，提高视觉对比度），分隔线上方内边距23.4px、下方外边距46.8px（再增加30%，保持1:2比例）；窄屏收紧末端留白；Categories 下方双列分类名称与对应上方 SVG 图标左边缘对齐（待视觉复验）；`taxonomy.html` 在分类页下方列出涉及的系列、系列页按 `series_order` 升序排列；`single.html` 为公开系列文章提供日期下方链接。忏悔录 1/2 设置系列与顺序，隐藏规则不变；不增加顶部导航或首页标记。待构建与浏览器核验。 |
