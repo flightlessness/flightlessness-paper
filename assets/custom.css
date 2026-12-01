@@ -21,7 +21,8 @@
 .site-nav-link > svg, .site-social-icon { display: block; width: 28px; height: 28px; flex-shrink: 0; }
 .site-social-icon { background-position: center; background-size: contain; background-repeat: no-repeat; }
 .site-nav-label { font-size: 0.75rem; line-height: 1.25; }
-.site-theme-toggle { position: relative; flex-shrink: 0; }
+.site-theme-toggle:not(#\#):not(#\#) { position: relative; display: flex; align-items: center; flex: 0 0 24px; width: 24px; height: 24px; }
+.site-theme-toggle > .btn-dark:not(#\#):not(#\#) { display: block; flex: 0 0 24px; width: 24px; height: 24px; visibility: visible; }
 .site-theme-toggle > .site-nav-label:not(#\#):not(#\#) { display: none; }
 @media (min-width: 64rem) {
   .site-theme-toggle > .site-nav-label:not(#\#):not(#\#) { display: block; }
@@ -51,6 +52,13 @@
 .dark .site-breadcrumb:not(#\#):not(#\#) { color: #aaa; }
 .site-breadcrumb > a:not(#\#):not(#\#):not(#\#):not(#\#) { color: inherit; text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
 .site-breadcrumb > a:hover:not(#\#):not(#\#):not(#\#):not(#\#), .site-breadcrumb > a:focus-visible:not(#\#):not(#\#):not(#\#):not(#\#) { text-decoration: underline; }
+
+/* Mobile breadcrumbs always occupy their own line below Back. */
+@media (max-width: 63.999rem) {
+  .site-back-wrap:not(#\#):not(#\#) { flex-direction: column; align-items: flex-start; row-gap: .25rem; }
+  .site-breadcrumb:not(#\#):not(#\#) { flex: 0 1 auto; width: 100%; }
+  .site-theme-toggle:not(#\#):not(#\#) { margin-inline-start: 1rem; margin-inline-end: 0; }
+}
 
 /* Public post reading tools. */
 /* Date baseline and shared navigation tooltip presentation. */
