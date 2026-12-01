@@ -21,6 +21,12 @@
 .site-nav-link > svg, .site-social-icon { display: block; width: 28px; height: 28px; flex-shrink: 0; }
 .site-social-icon { background-position: center; background-size: contain; background-repeat: no-repeat; }
 .site-nav-label { font-size: 0.75rem; line-height: 1.25; }
+.site-theme-toggle { position: relative; flex-shrink: 0; }
+.site-theme-toggle > .site-nav-label:not(#\#):not(#\#) { display: none; }
+@media (min-width: 64rem) {
+  .site-theme-toggle > .site-nav-label:not(#\#):not(#\#) { display: block; }
+  .site-theme-toggle:hover > .site-nav-label:not(#\#):not(#\#), .site-theme-toggle > .btn-dark:focus-visible + .site-nav-label:not(#\#):not(#\#) { opacity: 1; visibility: visible; transition-delay: 150ms; }
+}
 @media (min-width: 64rem) {
   #site-navigation > .site-icon-nav:not(#\#):not(#\#) { display: flex; align-items: center; justify-content: center; gap: 2rem; width: auto; margin-inline: 3.5rem 0; padding-inline: 0; }
   .site-icon-nav > .site-nav-link { min-height: 0; width: 24px; height: 24px; position: relative; }
