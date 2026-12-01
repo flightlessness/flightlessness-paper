@@ -86,6 +86,11 @@ a.site-term-link:not(#\#):not(#\#):not(#\#):not(#\#) { text-decoration: none; }
 /* Match hidden post rows to Paper's link color while keeping them unlinked. */
 .site-term-hidden-post:not(#\#):not(#\#) { color: var(--tw-prose-links); }
 
+/* Taxonomy post dates must not inherit link weight or mobile data-detector styling. */
+.site-term-date:not(#\#):not(#\#):not(#\#):not(#\#) { font-family: inherit; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: var(--tw-prose-links); opacity: .6; white-space: nowrap; flex: 0 0 auto; text-align: right; text-decoration: none; margin-inline-start: .5rem; font-variant-numeric: tabular-nums; }
+.site-term-date a:not(#\#):not(#\#):not(#\#):not(#\#), .site-term-date [x-apple-data-detectors]:not(#\#):not(#\#):not(#\#):not(#\#) { color: inherit; font: inherit; text-decoration: none; }
+
+
 /* Categories: prominent content indexes above the ordinary categories. */
 .site-index-grid:not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-bottom: 1.4625rem; margin-bottom: 2.925rem; border-bottom: 2px solid #96938c; }
 .dark .site-index-grid:not(#\#):not(#\#) { border-color: #858585; }
