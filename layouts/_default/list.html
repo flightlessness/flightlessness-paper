@@ -37,7 +37,7 @@ $paginator.Pages -}}<!---->
   {{- if $.IsHome -}}
   {{- $categories := where (.GetTerms "categories") "Title" "ne" "隐藏" -}}
   <div style="display: grid; position: relative; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: center">
-    <h2 class="my-0!" style="grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere">{{- .Title -}}</h2>
+    <h2 class="my-0!{{ if eq .Path "/posts/hello-world" }} home-post-title-compact{{ end }}" style="grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere">{{- .Title -}}</h2>
     {{- with $categories -}}
     <span class="not-prose opacity-60" style="grid-area: 1 / 2; font-size: 1.125rem; text-align: right">
       {{- range $index, $category := . -}}

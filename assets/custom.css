@@ -116,6 +116,7 @@ a.site-index-link:not(#\#):not(#\#):not(#\#):not(#\#) { display: flex; align-ite
 .about-email-pending { opacity: .45; }
 
 /* Homepage dates: one type step smaller on mobile. */
+.home-post-title-compact:not(#\#):not(#\#):not(#\#):not(#\#) { font-size: 1.375rem; line-height: 2rem; }
 .home-post-date:not(#\#):not(#\#):not(#\#):not(#\#) { font-size: 1.125rem; line-height: 1.75rem; }
 @media (max-width: 63.999rem) {
   .home-post-date:not(#\#):not(#\#):not(#\#):not(#\#) { font-size: 1rem; line-height: 1.5rem; }
