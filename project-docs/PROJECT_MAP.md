@@ -112,6 +112,36 @@ Paper 的 `baseof.html` 设置背景、头像和社交图标 Scratch 值，再�
 4. `actions/upload-pages-artifact@v5` 上传 `public/`。Deploy job 依赖 build，使用 `actions/deploy-pages@v5` 在 `github-pages` 环境部署。权限包括 `contents: read`、`pages: write` 和 `id-token: write`。
 5. #62 为 2026-11-21 的 main push。日志确认 build、上传和 deploy 成功，构建报告为 35 个 Pages、2 个分页页面、16 个静态文件和 0 张处理图片，部署目标为 `https://flightlessness.github.io/flightlessness-paper/`。这次审计没有触发远程构建或部署。另用相同版本的 Go 和 Hugo Extended 在独立浅克隆中重跑模块解析和生产构建，得到相同的主题提交和构建计数。产出的指纹 CSS 与线上文件逐字节一致。
 
+## 旧版 Jekyll 博客功能对照
+
+2026-12-08 对照旧站的 `blog.docx`（21 页）与 [新版源码快照](https://github.com/flightlessness/flightlessness-paper/tree/ebc6cc8b0024d382044185988d624c43b13be0d8)。Word 汇集了多个阶段的总结，RSS、Sitemap、Archive 的描述随阶段变化。下表依据新版源码和 [对应的成功部署](https://github.com/flightlessness/flightlessness-paper/actions/runs/46824512614)。已有后续事项见 [ROADMAP.md](ROADMAP.md)。
+
+| 旧文档提到的功能 | 新版状态 | 实现与差异 |
+| --- | --- | --- |
+| Markdown 发文、Front Matter、独立页面、模板和 CSS、README | 已实现 | 文章在 `content/posts/`，以普通文件名和带时区的 YAML 日期发布。首页入口为 `content/_index.md`。Hugo Extended 与 Paper 提供基础模板，本地覆盖列表、详情、分类和页头，并使用 `assets/custom.css`。README 是仓库入口。 |
+| GitHub Pages、Actions 自动部署、本地预览和产物管理 | 已实现 | `main` 由 Actions 构建并部署到 GitHub Pages。本地可用 `hugo server`。产物目录 `public/` 已加入 Git 忽略项。旧站对应 Ruby/Jekyll、`bundle exec jekyll serve` 和 `_site/`。 |
+| 首页最近 10 篇、分类与导航 | 已实现 | 首页自动列出文章，首页第一页有 10 条，每条显示日期和可用分类链接。顶部有 Home、Categories、About、RSS 图标，另有返回入口和面包屑。 |
+| 响应式菜单、字号与深色模式 | 已实现基础体验 | 移动端菜单、键盘交互、分类网格和部分字号按断点调整。深色模式支持系统偏好、手动切换及本地记忆，使用 Paper 主题图标并保留自定义 RSS 图标。旧文档提到的全局 `clamp()` 字号方案未采用，近期样式的真机验收见 Roadmap。 |
+| About、联系方式及独立 Contact 页 | 部分实现 | About 页有介绍与 GitHub 链接，邮箱图标等待配置地址。当前无独立 Contact 页。 |
+| 自动分类、空分类、标签和分类层级 | 部分实现 | Hugo 从 Front Matter 自动生成分类、数量和词条文章。模板有空结果文案，Tags 和 Series 也已接入。文章可以属于多个并列分类，旧构想的 `/music/classical/` 父子结构、Music/Classical/Jazz 专页未实现。 |
+| 文章日期、标签、前后篇 | 已实现 | 文章详情显示日期和标签，前后篇跳过隐藏文章。新版还增加了 Series、复制文章链接、阅读进度条与返回顶部。 |
+| 文章图片 | 支持插入，尚无现行用例 | Hugo 支持 Markdown 图片和页面资源。当前仓库尚无文章图片惯例或旧版 `assets/images/` 目录。 |
+| Archive 时间归档 | 部分实现 | `/posts/` 已提供按时间分页浏览的文章索引。独立 `/archive/` 和年/月分组仍是 Roadmap 候选。 |
+| RSS、XML Sitemap、robots.txt、404 | 已实现 | 站点 RSS 使用 `/index.xml`，页头有订阅入口，生产页面有 RSS 自动发现。Hugo 生成 `/sitemap.xml` 和 `/robots.txt`，Paper 提供 `/404.html`。隐藏文章无详情页，其详情 URL 排除在 Sitemap 外，RSS 仍可能保留摘要。 |
+| SEO 基础和分享预览 | 部分实现 | 已有 charset、viewport、title、description、Open Graph、Twitter Cards、Schema、canonical。站点自定义分享图尚未配置，GitHub 仓库级 Social Preview 图片设置未核实。 |
+| Favicon、浏览器配色 | 部分实现 | Paper 提供默认 Favicon 和 Apple Touch Icon，页头脚本随浅深色更新 `theme-color`，跟随系统的逻辑读取 `prefers-color-scheme`。当前未配置站点专用图标，也未在页头或样式中找到独立的 `color-scheme` 声明。 |
+| Google Search Console 与访问统计 | 未配置或待核实 | 源码中未见启用 Google Analytics、GoatCounter 或 Plausible。Search Console 的站点验证、Sitemap 提交与收录情况需从对应账户核实。 |
+| 文章评论 | 未启用 | 单页模板已有 Giscus、Disqus 与 GraphComment 配置入口。旧文档另提 Staticman。 |
+| 站内搜索、供读者浏览的 HTML Sitemap | 未实现 | 站内搜索已列入 Roadmap。现有文章、分类、标签与系列各有索引，尚无统一 HTML Sitemap。 |
+| 音乐播放器、自定义域名 | 未实现 | Roadmap 已列音乐播放器为暂缓。站点继续使用 `flightlessness.github.io/flightlessness-paper/`。 |
+| 书架和独立资源仓库 | 新站未接入 | Word 设想 `/books/` 和单书页，展示封面、简介与 PDF/EPUB 下载。另讨论用独立仓库存放书籍、图片和音频，当前新站源码未见上述页面或资源仓库接入。 |
+
+### 旧站开发记录
+
+Word 还记录了旧站的开发笔记，包括 VS Code / GitHub Desktop 提交与发布、Ruby / chruby / Bundler / Gemfile 环境、Jekyll 的 Page / Post / Front Matter、Minima 和 Minimal Mistakes 主题及覆盖方式，以及 Liquid 空值排序、Git 目录、Ruby 依赖、分类和归档故障。它还区分了 Search Console 的曝光、点击、查询词，与 Analytics 的访问量、页面浏览，并提醒收录和流量是两件事。
+
+Word 各阶段的建议顺序也有变化。早期优先列出 Archive、About 和移动端排版，中期转向修 Sitemap、补归档、统一用 `categories` 并规划音乐页和书架，后期则强调首页自动列表、分类与标签、SEO 和站内搜索。这些优先级属于旧站当时的工作记录。
+
 ## 后续计划与维护
 
 已迁移至 [ROADMAP.md](ROADMAP.md)，统一记录未实现功能、风险、维护优先级与验证状态。
